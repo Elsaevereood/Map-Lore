@@ -1,0 +1,43 @@
+/* LabelTool input overlay */
+
+.label-tool-input-overlay {
+  position: absolute;
+  z-index: 1000;
+  transform: translate(-50%, -120%);
+  pointer-events: auto;
+  animation: labelInputFadeIn 0.15s ease-out;
+}
+
+@keyframes labelInputFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -110%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -120%) scale(1);
+  }
+}
+
+.label-tool-input {
+  min-width: 180px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--ml-accent, #c2652a);
+  border-radius: 6px;
+  background: var(--ml-surface-100, #1e1e24);
+  color: var(--ml-text-primary, #e8e6e3);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(194, 101, 42, 0.3);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.label-tool-input::placeholder {
+  color: var(--ml-text-muted, #6b6b76);
+}
+
+.label-tool-input:focus {
+  border-color: var(--ml-accent, #c2652a);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(194, 101, 42, 0.4);
+}
